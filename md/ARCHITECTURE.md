@@ -8,7 +8,7 @@
 
 系统包含两个业务方向：
 
-- QQ 邮件接口：已接入 KKJ 邮箱验证码接口。
+- QQ 邮件接口：已接入 KKJ、Apifox 邮箱验证码接口。
 - 短信接口：尚未开始接入，后续按相同边界扩展。
 
 当前接口能力用于自有或已获得明确授权的测试目标。现有 QQ 邮件入口只提供单次显式调用，不包含循环发送或批量执行。
@@ -44,18 +44,25 @@ SMS/
 │       │   ├── java/me/jing/smssend/
 │       │   │   ├── MainActivity.java
 │       │   │   └── qqmail/
-│       │   │       └── kkj/
-│       │   │           ├── QQ_kkj.java
-│       │   │           ├── KkjEmailCodeClient.java
-│       │   │           └── KkjSigner.java
+│       │   │       ├── kkj/
+│       │   │       │   ├── QQ_kkj.java
+│       │   │       │   ├── KkjEmailCodeClient.java
+│       │   │       │   └── KkjSigner.java
+│       │   │       └── apifox/
+│       │   │           ├── QQ_apifox.java
+│       │   │           └── ApifoxEmailCaptchaClient.java
 │       │   └── res/
 │       │
 │       └── test/java/me/jing/smssend/
 │           ├── ExampleUnitTest.java
-│           └── qqmail/kkj/
-│               ├── QQ_kkjTest.java
-│               ├── KkjEmailCodeClientTest.java
-│               └── KkjSignerTest.java
+│           └── qqmail/
+│               ├── kkj/
+│               │   ├── QQ_kkjTest.java
+│               │   ├── KkjEmailCodeClientTest.java
+│               │   └── KkjSignerTest.java
+│               └── apifox/
+│                   ├── QQ_apifoxTest.java
+│                   └── ApifoxEmailCaptchaClientTest.java
 │
 ├── gradle/
 │   └── libs.versions.toml
@@ -184,7 +191,9 @@ qqmail/
 │   ├── QQ_kkj.java
 │   ├── KkjEmailCodeClient.java
 │   └── KkjSigner.java
-└── other_provider/
+└── apifox/
+    ├── QQ_apifox.java
+    └── ApifoxEmailCaptchaClient.java
 ```
 
 一个服务的门面、客户端、签名和测试放在同一业务包内，避免不同站点的模型和签名算法相互混用。
